@@ -1,0 +1,6 @@
+# Build output and caches
+firmware/patch/build/
+__pycache__/
+
+# Ghidra project: binary database, kept open (and locked) by Ghidra
+ghidra-project/
