@@ -23,6 +23,12 @@ Only the master unit gets this patch; the slaves keep the stock firmware.
 - External circuit per button, at the board end: 2.2 kΩ pull-up from the 5 V pad
   to the cable, 1 kΩ series resistor from the cable to the middle pad.
 - Software debounce: 35 ms (7 samples of 5 ms).
+- **Power-on rule:** an external line only counts after it has been seen
+  released (high) once since power-on. A line that is low from power-on is
+  ignored until it goes high. This covers a mono plug left alone in the stereo
+  socket, whose sleeve grounds the ring (blinder) line; see the README's
+  hardware section. A plug inserted while the unit is on still takes effect.
+  The front UP/DOWN keys are not affected.
 
 ## Behaviour
 
@@ -80,7 +86,7 @@ once, so a test page in the ring would always change the mode. Instead:
 
 ## Implementation and testing
 
-- `patch/buttons.c`: the patch code (C, ~900 bytes at 0x4600 in free flash,
+- `patch/buttons.c`: the patch code (C, about 1 KB at 0x4600 in free flash,
   variables at 0x20000F00 in unused SRAM).
 - `patch/build.py`: compiles it with `arm-none-eabi-gcc` and writes
   `aprom_patched.bin`. It verifies the original's checksum and the exact bytes

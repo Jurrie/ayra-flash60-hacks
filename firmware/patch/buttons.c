@@ -53,6 +53,11 @@ typedef void (*fn_text)(const uint8_t *text);
 /* ---- patch state (free SRAM at 0x20000F00, see buttons.ld) ------------ */
 enum { OVR_NONE = 0, OVR_BLINDER = 1, OVR_STROBE = 2 };
 
+/* An external line counts only after it has been seen released (high) once
+ * since power-on. A line that is low from power-on, e.g. a mono plug in the
+ * stereo socket shorting the ring to GND, is ignored until it goes high. */
+enum { ARM_BLINDER = 1, ARM_STROBE = 2 };
+
 #define DEBOUNCE_TICKS 7 /* 7 x 5 ms = 35 ms of stable input */
 
 struct bp_state {
@@ -64,6 +69,7 @@ struct bp_state {
     uint8_t level;         /* override output values */
     uint8_t dimmer;
     uint8_t effect;
+    uint8_t armed;         /* ARM_* bits: line has been seen released */
     uint8_t flash_counter; /* stand-alone style flash generator */
     uint8_t text_mode;     /* OVR_* whose text is rendered in seg[] */
     uint8_t seg[4];        /* rendered text segments */
@@ -143,6 +149,10 @@ void bp_init(void)
 {
     uint8_t *p = (uint8_t *)&bp;
     for (unsigned i = 0; i < sizeof bp; i++) p[i] = 0;
+    /* Start the debounced inputs as "pressed": a line becomes "released"
+     * (and armed) only after 35 ms of real high input. */
+    bp.ext_blinder = 1;
+    bp.ext_strobe = 1;
     InitApplication();
 }
 
@@ -162,6 +172,10 @@ void bp_tick_5ms(void)
     uint32_t pins = P1_PIN;
     uint8_t ext_b = debounce((pins & PIN_BLINDER) == 0, &bp.ext_blinder, &bp.cnt_blinder);
     uint8_t ext_s = debounce((pins & PIN_STROBE) == 0, &bp.ext_strobe, &bp.cnt_strobe);
+    if (!ext_b) bp.armed |= ARM_BLINDER;
+    if (!ext_s) bp.armed |= ARM_STROBE;
+    ext_b = ext_b && (bp.armed & ARM_BLINDER);
+    ext_s = ext_s && (bp.armed & ARM_STROBE);
 
     /* Front UP/DOWN act as test buttons on the normal display only. */
     uint8_t on_normal_display = (g_startupState == 0) && (g_menuLevel == 1);

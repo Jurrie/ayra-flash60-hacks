@@ -185,11 +185,32 @@ def test_dmx_mode_without_signal():
 def test_buttons_ignored_during_startup():
     image = bytearray(EEPROM)
     f = Fixture(PATCHED, bytes(image))
+    f.run(100)                              # released at power-on: armed
     f.ext_blinder = True
-    s = record(f, 1500)
+    s = record(f, 1400)
     assert all(b == 0 for b, _ in s), "light during startup"
     assert all(t == "Jurr" for _, t in s[100:]), {t for _, t in s[100:]}
     s = record(f, 1000)
+    assert s[-1] == (FULL, "bLnd"), s[-1]
+
+
+def test_line_low_at_power_on_is_ignored_until_released():
+    """A mono plug in the stereo socket grounds the ring (blinder) from power-on."""
+    f = Fixture(PATCHED, EEPROM)
+    f.ext_blinder = True
+    f.run(STARTUP_MS)
+    s = record(f, 1000)
+    assert all(t != "bLnd" for _, t in s), "stuck line was not ignored"
+    ref = boot()
+    assert [x[0] for x in s] == [x[0] for x in record(ref, 1000)], "output differs from no button"
+    f.ext_strobe = True                     # the other line still works
+    s = record(f, 300)
+    assert s[-1][1] == STRB, s[-1]
+    f.ext_strobe = False
+    f.ext_blinder = False                   # plug removed: line seen high, now armed
+    f.run(100)
+    f.ext_blinder = True
+    s = record(f, 300)
     assert s[-1] == (FULL, "bLnd"), s[-1]
 
 
