@@ -16,9 +16,9 @@ Hardware: control board `LED-FL132-M` (2013.11.05). Microcontroller: Nuvoton
 **M0517LBN** (Cortex-M0, 64 KB flash, 4 KB SRAM, 8 MHz crystal, running at
 48 MHz).
 
-> **Status:** the master unit runs the previous build, confirmed by read-back.
-> The current build adds the power-on rule for the external buttons and is not
-> flashed yet. The front-panel test (UP/DOWN) works on the hardware.
+> **Status:** the master unit runs the current `aprom_patched.bin`, and the
+> image was confirmed by a full read-back. The front-panel test (UP/DOWN) works
+> on the hardware.
 > The external buttons are not yet soldered. The three slave units keep the
 > stock firmware.
 

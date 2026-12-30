@@ -15,7 +15,6 @@ Optional full read-back (about 13 minutes), then compare with `aprom_patched.bin
 
     openocd ... -c init -c halt -c "dump_image readback_aprom.bin 0x0 0x10000" -c shutdown
 
-Current build: sha256
-f0c35dd1cb25449507529a44619436f19b91a0ebe51e358f55d5af056519f26a.
-The master unit still runs the previous build (sha256 0d132dc6…, without the
-power-on rule for the external buttons).
+Status: the master unit holds `aprom_patched.bin`
+(sha256 f0c35dd1cb25449507529a44619436f19b91a0ebe51e358f55d5af056519f26a),
+confirmed by a full read-back.
