@@ -75,7 +75,6 @@ Full specification: [`firmware/BUTTON_PATCH_SPEC.md`](firmware/BUTTON_PATCH_SPEC
 | `Datasheets/` | Ayra manual; **M0517LBN TRM**, the manual for the chip on the board; M051 BN/DN/DE series TRM, a sister family, used only to check Nuvoton's M051BN SVD, the base of `M0517LBN.svd` (not this chip); TD7590 regulator datasheet. |
 | `LICENSE` | MIT licence for this project's own work; see [Licence](#licence). |
 | `docs/img/` | SVG diagrams used in this README (hand-written, editable as text). |
-| `NOTES.txt` | Programming header pinout, Bus Pirate wiring and the unpopulated pads. |
 
 The Ghidra project, which holds the annotated disassembly, lives in
 `ghidra-project/`. It is **not** in Git, because it is a binary database that
@@ -207,17 +206,22 @@ when no button is pressed. Run the tests after every change, before flashing.
 > ⚠️ **Unplug the fixture from mains** while the Bus Pirate is connected. The
 > Bus Pirate powers the chip with 3.3 V through header pin 1.
 
-Wiring is in `NOTES.txt`:
+Wiring between the board's 5-pin programming header and the Bus Pirate:
 
-| Header pin | Signal | Bus Pirate wire |
-|---|---|---|
-| 1 | VDD | red (3.3 V) |
-| 2 | GND | brown |
-| 3 | ICE_DAT | grey |
-| 4 | ICE_CLK | purple |
-| 5 | /RST | blue (optional) |
+| Header pin | Chip signal | Bus Pirate signal | Wire colour (Seeed) |
+|---|---|---|---|
+| 1 | VDD | +3.3V | red |
+| 2 | GND | GND | brown |
+| 3 | ICE_DAT (SWDIO) | MOSI | grey |
+| 4 | ICE_CLK (SWCLK) | CLK | purple |
+| 5 | /RST | AUX (optional) | blue |
 
-Pin 1 is the top pin, with the board's labels readable. Check the orientation:
+The colours are those of the Seeed Bus Pirate cable. Other cables (for example
+SparkFun's) use different colours, so go by the Bus Pirate signal names.
+
+Hold the board with the power connector on the left, the display connector at
+the top and the microphone connector on the right, so that the labels are
+readable. Pin 1 is then the top pin. Check the orientation:
 a reversed header gives `cannot read IDR`.
 
 ```sh
@@ -269,11 +273,17 @@ are then, from left to right, **GND – signal – 5 V**:
 
 | Pad | MCU pin | Button |
 |---|---|---|
-| STROBE middle | P1.5 | strobe |
-| DIMMER middle | P1.6 | blinder |
+| STROBE middle | P1.5 (also ADC input AIN5) | strobe |
+| DIMMER middle | P1.6 (also ADC input AIN6) | blinder |
 
 Both GND pads are the same GND, and so are both 5 V pads (the 5 V is the same
-net as pin 1 of the programming header).
+net as pin 1 of the programming header). The stock firmware does not read
+these pins at all.
+
+The board has one more unpopulated header, **FAN1**. Its + pin is the main DC
+rail (pin 1, VIN, of the HV9910B LED driver) and its − pin is GND. A fan there
+would always run: the microcontroller cannot switch it, and no firmware code
+drives a fan.
 
 ### Resistors
 
@@ -492,6 +502,14 @@ Resources and limits:
 | Free SRAM | 0x20000F00 – 0x20000FFF | 256 bytes, section `.bp_bss`, not zeroed by the startup code (`bp_init` clears it). |
 | Stack | top 0x200005E0, grows down | Keep deep call chains out of hooks. |
 | `.data` / initialised globals | not supported | The patch has no startup code to copy them, and the linker drops `.data`. Use `const` (flash) or set values in `bp_init`. |
+
+### Further reading
+
+- [OpenNuvoton/NuMicro-M0-M23-Family](https://github.com/OpenNuvoton/NuMicro-M0-M23-Family):
+  Nuvoton's sample code and drivers for this chip family.
+- [Bare-metal ARM firmware reverse engineering with Ghidra and SVD-Loader](https://www.youtube.com/watch?v=q4CxE5P6RUE)
+  (video): how to load a firmware image with an SVD file, as was done for
+  this project with `svd/M0517LBN.svd`.
 
 ## Pitfalls and safety
 
