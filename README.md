@@ -74,6 +74,7 @@ Full specification: [`firmware/BUTTON_PATCH_SPEC.md`](firmware/BUTTON_PATCH_SPEC
 | `tools/trm_parse.py`, `tools/make_m0517_svd.py`, `tools/compare_svd_trm.py` | Build and check the SVD from the datasheet (TRM). |
 | `Datasheets/` | Ayra manual; **M0517LBN TRM**, the manual for the chip on the board; M051 BN/DN/DE series TRM, a sister family, used only to check Nuvoton's M051BN SVD, the base of `M0517LBN.svd` (not this chip); TD7590 regulator datasheet. |
 | `LICENSE` | MIT licence for this project's own work; see [Licence](#licence). |
+| `docs/img/` | SVG diagrams used in this README (hand-written, editable as text). |
 | `NOTES.txt` | Programming header pinout, Bus Pirate wiring and the unpopulated pads. |
 
 The Ghidra project, which holds the annotated disassembly, lives in
