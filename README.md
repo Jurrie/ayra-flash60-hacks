@@ -551,9 +551,17 @@ Resources and limits:
   resistors described above.
 - **The menu saves at once.** Stepping through the menu pages (`F`, `d`, `SU`,
   `A`, `SLAU`) switches and saves the mode immediately; that is stock behaviour.
-- **Firmware update command.** A DMX frame starting with `F9 06` (mode 7) makes
-  the stock firmware reset into the LDROM updater. The patch disables its
-  override in that mode.
+- **Firmware update over the DMX cable.** Besides DMX, the stock firmware
+  accepts a firmware-update command on the DMX input: a frame that starts with
+  the bytes `F9 06`. It then switches to update mode (receive mode 7) and hands
+  over to the bootloader in the LDROM, which can take new firmware over the same
+  cable. A normal DMX desk or master never sends this (normal DMX frames start
+  with `00`), so it does not happen by accident.
+  - While an update runs, the patch ignores all buttons, so it cannot get in
+    the way.
+  - An update with Ayra's own tool would most likely replace the whole
+    firmware, patch included. Flash the patch again afterwards. (Not tested:
+    Ayra's update tool is not available.)
 - **7-segment look-alikes.** The emulator decodes `S` and `5` as the
   same glyph; the tests expect `5trb` for `Strb`.
 

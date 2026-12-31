@@ -14,3 +14,6 @@ ghidra-project/
 
 # GIMP source of the annotated board photo (large; the exported .jpg is in Git)
 docs/img/*.xcf
+
+# Original board photos (superseded by docs/img/Ayra Flash 60 logic board.jpg)
+/IMG_*.jpg
