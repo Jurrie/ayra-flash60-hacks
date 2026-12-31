@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="380" viewBox="0 0 780 380" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328">
+  <title>Panel sockets: GND to both sleeves, strobe to stereo tip, blinder to mono tip, mono normal lug to stereo ring</title>
+  <rect width="780" height="380" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="24" y="34" font-size="12" fill="#57606a">from the resistors</text>
+
+  <!-- sockets -->
+  <rect x="380" y="44" width="200" height="140" rx="8" fill="#eef3fb" stroke="#3b6aa0" stroke-width="2"/>
+  <text x="480" y="38" text-anchor="middle" font-weight="bold">Stereo socket (TRS)</text>
+  <rect x="380" y="222" width="200" height="120" rx="8" fill="#eef3fb" stroke="#3b6aa0" stroke-width="2"/>
+  <text x="480" y="216" text-anchor="middle" font-weight="bold">Mono socket, switched (TS)</text>
+
+  <g stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- GND -->
+    <path d="M130 74 H380"/>
+    <path d="M250 74 V250 H380"/>
+    <!-- strobe -->
+    <path d="M130 114 H380"/>
+    <!-- blinder -->
+    <path d="M130 288 H380"/>
+    <!-- mono internal: tip contact, switch blade, normal contact -->
+    <path d="M380 288 H460"/>
+    <path d="M460 288 L532 318"/>
+    <path d="M532 318 H580"/>
+    <!-- normal lug to stereo ring, outside on the right -->
+    <path d="M580 154 H640 V318 H580"/>
+  </g>
+  <circle cx="250" cy="74" r="5" fill="#1f2328"/>
+  <g fill="#fff" stroke="#1f2328" stroke-width="2">
+    <circle cx="380" cy="74" r="5"/><circle cx="380" cy="114" r="5"/><circle cx="580" cy="154" r="5"/>
+    <circle cx="380" cy="250" r="5"/><circle cx="380" cy="288" r="5"/><circle cx="580" cy="318" r="5"/>
+  </g>
+
+  <!-- line labels -->
+  <text x="120" y="79" text-anchor="end" font-weight="bold">GND</text>
+  <text x="120" y="119" text-anchor="end" font-weight="bold" fill="#8250df">strobe line</text>
+  <text x="120" y="293" text-anchor="end" font-weight="bold" fill="#bc4c00">blinder line</text>
+
+  <!-- lug labels -->
+  <text x="394" y="79">sleeve</text>
+  <text x="394" y="119">tip</text>
+  <text x="566" y="159" text-anchor="end">ring</text>
+  <text x="394" y="255">sleeve</text>
+  <text x="394" y="278">tip</text>
+  <text x="566" y="340" text-anchor="end" font-size="12">normal lug</text>
+  <text x="456" y="312" text-anchor="end" font-size="11" fill="#57606a">switch</text>
+
+  <g font-size="12" fill="#57606a">
+    <text x="652" y="222">ring = blinder</text>
+    <text x="652" y="238">only while the</text>
+    <text x="652" y="254">mono socket</text>
+    <text x="652" y="270">is empty</text>
+  </g>
+
+  <text x="24" y="368" font-size="12" fill="#57606a">The switch is closed while the mono socket is empty and opens when a plug goes in, disconnecting the stereo ring.</text>
+</svg>

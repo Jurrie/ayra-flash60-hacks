@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="320" viewBox="0 0 680 320" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328">
+  <title>Button circuit: 5 V, 2.2 kΩ pull-up, node, 1 kΩ series resistor to the middle pad; button from the node to GND</title>
+  <rect width="680" height="320" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <g stroke="#1f2328" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 5 V to R1 -->
+    <path d="M60 90 H120"/>
+    <path d="M120 90 l6 -10 l12 20 l12 -20 l12 20 l12 -20 l12 20 l12 -20 l6 10"/>
+    <path d="M204 90 H330"/>
+    <!-- R2 -->
+    <path d="M330 90 H380"/>
+    <path d="M380 90 l6 -10 l12 20 l12 -20 l12 20 l12 -20 l12 20 l12 -20 l6 10"/>
+    <path d="M464 90 H520"/>
+    <!-- node down to button -->
+    <path d="M300 90 V180"/>
+    <path d="M300 230 V268"/>
+    <!-- switch: open lever -->
+    <path d="M300 186 L326 226"/>
+    <!-- GND symbol -->
+    <path d="M282 268 H318 M288 275 H312 M294 282 H306"/>
+  </g>
+  <circle cx="300" cy="90" r="5" fill="#1f2328"/>
+  <circle cx="300" cy="184" r="4" fill="#fff" stroke="#1f2328" stroke-width="2"/>
+  <circle cx="300" cy="228" r="4" fill="#fff" stroke="#1f2328" stroke-width="2"/>
+  <circle cx="56" cy="90" r="4" fill="#fff" stroke="#1f2328" stroke-width="2"/>
+
+  <!-- MCU pin -->
+  <rect x="520" y="62" width="140" height="56" rx="6" fill="#eef3fb" stroke="#3b6aa0" stroke-width="2"/>
+  <text x="590" y="85" text-anchor="middle" font-weight="bold">middle pad</text>
+  <text x="590" y="105" text-anchor="middle">P1.5 / P1.6</text>
+
+  <!-- labels -->
+  <text x="48" y="95" text-anchor="end" font-weight="bold">5 V</text>
+  <text x="162" y="66" text-anchor="middle" font-weight="bold">2.2 kΩ</text>
+  <text x="162" y="122" text-anchor="middle" font-size="12" fill="#57606a">pull-up</text>
+  <text x="422" y="66" text-anchor="middle" font-weight="bold">1 kΩ</text>
+  <text x="422" y="122" text-anchor="middle" font-size="12" fill="#57606a">series (protection)</text>
+  <text x="312" y="145" font-size="12" fill="#57606a">to the panel socket</text>
+  <text x="338" y="212">button</text>
+  <text x="338" y="229" font-size="12" fill="#57606a">momentary</text>
+  <text x="326" y="280" font-weight="bold">GND</text>
+
+  <!-- states -->
+  <rect x="440" y="170" width="220" height="120" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="456" y="196" font-weight="bold">Pin voltage</text>
+  <text x="456" y="222">Open / unplugged: ≈ 5 V</text>
+  <text x="456" y="240" font-size="12" fill="#57606a">reads "not pressed"</text>
+  <text x="456" y="264">Pressed: ≈ 0 V</text>
+  <text x="456" y="282" font-size="12" fill="#57606a">reads "pressed"</text>
+
+  <!-- warning -->
+  <text x="20" y="306" font-size="12" fill="#b42318">✗ Never connect the 2.2 kΩ on the pin side of the 1 kΩ: a press would only reach ≈ 1.6 V.</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="430" viewBox="0 0 720 430" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328">
+  <title>Firmware output path: DMX/slave frame and stand-alone program write g_out; CopyOutputCommands copies to g_cmd and g_txPayload; the button patch overwrites both</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f2328"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9822b"/></marker>
+  </defs>
+  <rect width="720" height="430" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <g fill="#eef3fb" stroke="#3b6aa0" stroke-width="2">
+    <rect x="20" y="24" width="200" height="40" rx="6"/>
+    <rect x="20" y="84" width="200" height="40" rx="6"/>
+    <rect x="290" y="44" width="220" height="62" rx="6"/>
+    <rect x="150" y="168" width="200" height="50" rx="6"/>
+    <rect x="450" y="168" width="220" height="50" rx="6"/>
+    <rect x="150" y="304" width="200" height="40" rx="6"/>
+    <rect x="150" y="370" width="200" height="40" rx="6"/>
+    <rect x="450" y="304" width="220" height="50" rx="6"/>
+  </g>
+  <rect x="280" y="244" width="250" height="44" rx="6" fill="#fff1e0" stroke="#d9822b" stroke-width="2"/>
+
+  <g stroke="#1f2328" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M220 44 L288 66"/>
+    <path d="M220 104 L288 86"/>
+    <path d="M250 142 V166"/>
+    <path d="M560 142 V166"/>
+    <path d="M250 218 V302"/>
+    <path d="M250 344 V368"/>
+    <path d="M560 218 V302"/>
+  </g>
+  <path d="M400 106 V142 M250 142 H560" stroke="#1f2328" stroke-width="2" fill="none"/>
+  <g stroke="#d9822b" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#o)">
+    <path d="M320 244 V220"/>
+    <path d="M490 244 V220"/>
+  </g>
+
+  <text x="120" y="49" text-anchor="middle">DMX / slave frame</text>
+  <text x="120" y="109" text-anchor="middle">stand-alone program</text>
+  <text x="400" y="66" text-anchor="middle" font-weight="bold">g_out*</text>
+  <text x="400" y="83" text-anchor="middle" font-size="12">0x20000132–134</text>
+  <text x="400" y="99" text-anchor="middle" font-size="12" fill="#57606a">level · dimmer · strobe speed</text>
+  <text x="410" y="132" font-size="12" fill="#57606a">CopyOutputCommands, every 0.5 ms</text>
+  <text x="250" y="190" text-anchor="middle" font-weight="bold">g_cmd*</text>
+  <text x="250" y="208" text-anchor="middle" font-size="12">0x20000135–137</text>
+  <text x="560" y="190" text-anchor="middle" font-weight="bold">g_txPayload</text>
+  <text x="560" y="208" text-anchor="middle" font-size="12">0x20000064–66</text>
+  <text x="405" y="263" text-anchor="middle" font-weight="bold">button patch</text>
+  <text x="405" y="280" text-anchor="middle" font-size="12">overwrites both while a button is held</text>
+  <text x="250" y="329" text-anchor="middle">ApplyOutputCommands</text>
+  <text x="250" y="395" text-anchor="middle">LED PWM: PWMA ch2 (P2.2)</text>
+  <text x="560" y="326" text-anchor="middle" font-weight="bold">slaves</text>
+  <text x="560" y="344" text-anchor="middle" font-size="12">frame 5A A5 + 3 bytes</text>
+</svg>

@@ -279,11 +279,18 @@ net as pin 1 of the programming header).
 Each button line gets two resistors, a 2.2 kΩ pull-up and a 1 kΩ series
 resistor, connected like this:
 
+![Button circuit: 5 V through a 2.2 kΩ pull-up to a node; 1 kΩ from the node to the middle pad; button from the node to GND](docs/img/button-circuit.svg)
+
+<details>
+<summary>Text version</summary>
+
 ```
  5V ── 2.2 kΩ ──┬── 1 kΩ ── middle pad (P1.5 / P1.6)
                 │
                 └── to the panel socket ── button ── GND
 ```
+
+</details>
 
 - **2.2 kΩ pull-up:** holds the line at 5 V while the button is open, and
   limits the current to about 2.3 mA when it is pressed.
@@ -352,6 +359,11 @@ the **mono socket must be a switched type**. It has an extra "normal" lug that
 touches the tip contact while the socket is empty and is lifted off when a
 plug goes in. Wiring:
 
+![Panel sockets: GND to both sleeves, strobe line to the stereo tip, blinder line to the mono tip, mono normal lug to the stereo ring](docs/img/jack-wiring.svg)
+
+<details>
+<summary>Text version</summary>
+
 ```
  GND           ──────────────┬──  stereo sleeve
                              └──  mono sleeve
@@ -359,6 +371,8 @@ plug goes in. Wiring:
  blinder line  ──────────────────  mono tip ─┐  (closed while the mono socket is empty)
                                    mono normal lug ── stereo ring
 ```
+
+</details>
 
 | Plugged in | Strobe | Blinder |
 |---|---|---|
@@ -408,6 +422,11 @@ the master/slave link).
 
 The output path:
 
+![Output path: DMX/slave frame and stand-alone program write g_out; CopyOutputCommands copies to g_cmd and g_txPayload; the button patch overwrites both](docs/img/output-path.svg)
+
+<details>
+<summary>Text version</summary>
+
 ```
 DMX / slave frame ─┐
 stand-alone program ┴─> g_out*  (0x20000132..134: level, dimmer, strobe speed)
@@ -415,7 +434,11 @@ stand-alone program ┴─> g_out*  (0x20000132..134: level, dimmer, strobe spee
                           v
                         g_cmd*  (0x20000135..137)  ──> ApplyOutputCommands ──> PWMA ch2 (P2.2)
                         g_txPayload (0x20000064..66) ──> slaves (frame 5A A5 + 3 bytes)
+                          ^
+                        button patch: overwrites g_cmd* and g_txPayload while a button is held
 ```
+
+</details>
 
 The patch writes into `g_cmd*` and `g_txPayload` **after** the stock code has
 filled them. So the stock state is never changed, and releasing a button
