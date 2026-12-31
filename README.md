@@ -331,7 +331,8 @@ pull.
 ### Board connectors: two 3-pin sockets
 
 The author's unit has a 3-pin socket soldered into each footprint, of the same
-JST-style type as the other connectors on the board (2.0 mm pitch, PH series).
+JST-style type as the other connectors on the board: JST XH, 2.54 mm pitch
+(sold as "XH2.54").
 The socket pins are the pads, so the pin order is the same: **GND – signal –
 5 V**, with the board held as described under [Pads on the board](#pads-on-the-board).
 
