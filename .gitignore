@@ -11,3 +11,6 @@ __pycache__/
 
 # Ghidra project: binary database, kept open (and locked) by Ghidra
 ghidra-project/
+
+# GIMP source of the annotated board photo (large; the exported .jpg is in Git)
+docs/img/*.xcf

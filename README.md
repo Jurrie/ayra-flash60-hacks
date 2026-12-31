@@ -74,7 +74,7 @@ Full specification: [`firmware/BUTTON_PATCH_SPEC.md`](firmware/BUTTON_PATCH_SPEC
 | `tools/trm_parse.py`, `tools/make_m0517_svd.py`, `tools/compare_svd_trm.py` | Build and check the SVD from the datasheet (TRM). |
 | `Datasheets/` | Ayra manual; **M0517LBN TRM**, the manual for the chip on the board; M051 BN/DN/DE series TRM, a sister family, used only to check Nuvoton's M051BN SVD, the base of `M0517LBN.svd` (not this chip); TD7590 regulator datasheet. |
 | `LICENSE` | MIT licence for this project's own work; see [Licence](#licence). |
-| `docs/img/` | SVG diagrams used in this README (hand-written, editable as text). |
+| `docs/img/` | SVG diagrams used in this README (hand-written, editable as text), and an annotated photo of the board. |
 
 The Ghidra project, which holds the annotated disassembly, lives in
 `ghidra-project/`. It is **not** in Git, because it is a binary database that
@@ -224,6 +224,13 @@ the top and the microphone connector on the right, so that the labels are
 readable. Pin 1 is then the top pin. Check the orientation:
 a reversed header gives `cannot read IDR`.
 
+[![The control board, held as described above: the programming header (VDD, GND, ICE_DAT, ICE_CLK, /RST from top to bottom) to the right of the Nuvoton chip, and the STROBE and DIMMER footprints (GND, signal, 5 V from left to right) along the bottom edge](docs/img/Ayra%20Flash%2060%20logic%20board.jpg)](docs/img/Ayra%20Flash%2060%20logic%20board.jpg)
+
+*The control board, held the right way round. Top right: the programming
+header, pin 1 (VDD) at the top. Bottom: the STROBE and DIMMER footprints for
+the button cables (see [Pads on the board](#pads-on-the-board)). Click for the
+full-size photo.*
+
 ```sh
 firmware/flash/flash.sh
 ```
@@ -269,7 +276,8 @@ returns the patch area to its erased state.
 The DIMMER and STROBE pads are unused potentiometer footprints. Hold the board
 with the power connector on the left, the display connector at the top and the
 microphone connector on the right, so that the labels are readable. The pads
-are then, from left to right, **GND – signal – 5 V**:
+are then, from left to right, **GND – signal – 5 V**, as marked at the bottom
+of the [board photo](#flash) ([full size](docs/img/Ayra%20Flash%2060%20logic%20board.jpg)):
 
 | Pad | MCU pin | Button |
 |---|---|---|
