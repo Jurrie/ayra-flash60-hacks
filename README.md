@@ -323,30 +323,36 @@ quasi-bidirectional mode, with a weak internal pull-up of up to 75 µA, also
 from reset. With the cable unplugged that pull-up holds them high, so the unit
 reads "not pressed". It is too weak to replace the 2.2 kΩ on a cable, though.
 
-Solder wires straight into the pad holes rather than using pin headers or
-Dupont connectors, cover resistor joints with heatshrink, and fix the cable so
-the joints carry no pull.
+Use locking connectors or solder the wires directly; avoid Dupont connectors
+and plain pin headers, which work loose in a fixture that vibrates. Cover
+resistor joints with heatshrink, and fix the cables so the joints carry no
+pull.
 
-### Board connector: PH2.0
+### Board connectors: two 3-pin sockets
 
-With the resistors on the cable side, the connector also carries 5 V for the
-pull-ups, so it has 4 pins:
+The author's unit has a 3-pin socket soldered into each footprint, of the same
+JST-style type as the other connectors on the board (2.0 mm pitch, PH series).
+The socket pins are the pads, so the pin order is the same: **GND – signal –
+5 V**, with the board held as described under [Pads on the board](#pads-on-the-board).
 
-| Signal | From the board |
-|---|---|
-| 5 V | a 5 V pad (to both 2.2 kΩ) |
-| GND | a GND pad |
-| Strobe | STROBE middle pad (to its 1 kΩ) |
-| Blinder | DIMMER middle pad (to its 1 kΩ) |
+| Socket | Left pin | Middle pin | Right pin |
+|---|---|---|---|
+| STROBE | GND | strobe signal (P1.5) | 5 V |
+| DIMMER | GND | blinder signal (P1.6) | 5 V |
+
+Each plug has its own cable, with that button's two resistors in it: the
+2.2 kΩ from the 5 V wire, the 1 kΩ to the signal wire, joined as in the circuit
+above. After the resistors, the two cables carry GND and their button line on
+to the panel sockets. Both GND wires are the same GND, so one GND wire to the
+sockets is enough.
 
 The 5 V wire is only protected by the board's own supply: a short between it
-and GND in that piece of cable shorts the 5 V supply. Keep that cable short
-and inside the case, and put the resistors close to the connector. From the
-resistors on, towards the panel sockets, the cable only carries GND and the
-two button lines.
+and GND in that piece of cable shorts the 5 V supply. Keep the cables between
+the sockets and the resistors short and inside the case, and put the
+resistors close to the plugs.
 
-With the resistors on the board instead, a 3-pin connector (GND, strobe,
-blinder) is enough and 5 V never leaves the board.
+With the resistors on the board instead, the cables would only need GND and
+the signal, and 5 V would not leave the board.
 
 ### Panel sockets: one stereo jack and one switched mono jack
 
