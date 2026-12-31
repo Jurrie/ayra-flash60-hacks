@@ -271,6 +271,9 @@ returns the patch area to its erased state.
 
 ## Hardware: connecting the external buttons
 
+The plugs on the board are glued in at the factory; see
+[Pitfalls and safety](#pitfalls-and-safety) for how to release them.
+
 ### Pads on the board
 
 The DIMMER and STROBE pads are unused potentiometer footprints. Hold the board
@@ -532,6 +535,18 @@ Resources and limits:
   - Do not erase the whole chip.
   - Write pages only.
 - **Mains and the Bus Pirate never at the same time.**
+- **The cable plugs are glued in.** The factory glues the plugs on the board
+  (power, DMX, microphone, display and so on) into their sockets with a brown,
+  rubber-based glue. To get a plug out:
+  - put a drop of isopropyl alcohol in the seam between plug and socket and let
+    it soak for a few minutes;
+  - cut the remaining glue along the seam with a scalpel or thin blade;
+  - wiggle the plug out by its housing, never by the wires.
+
+  Do not use acetone: it can attack the plastic housings. Glue that has crept
+  between pins or onto parts is best removed too (soak, scrape off with a
+  plastic tool, wipe clean): old glue of this kind can become slightly
+  conductive.
 - **Never wire anything to the 5 V pads** of DIMMER/STROBE without the
   resistors described above.
 - **The menu saves at once.** Stepping through the menu pages (`F`, `d`, `SU`,
