@@ -22,10 +22,10 @@ Hardware: control board `LED-FL132-M` (2013.11.05). Microcontroller: Nuvoton
 48 MHz).
 
 > **Status:** the author's master unit runs the current build (sha256
-> `f0c35dd1…`), confirmed by a full read-back. The front-panel test (UP/DOWN) works
-> on the hardware.
-> The external buttons are not yet soldered. The three slave units keep the
-> stock firmware.
+> `f0c35dd1…`), confirmed by a full read-back, and it works on the fixture:
+> `Jurr` at power-on, `bLnd`/`Strb` from the front UP/DOWN keys and from the
+> external buttons, and the slaves follow the master. The three slave units
+> keep the stock firmware (set to `SLAU`).
 
 ## What the patch does
 
