@@ -6,9 +6,10 @@ Only the master unit gets this patch; the slaves keep the stock firmware.
 
 ## Preparation
 
-- `firmware/aprom_original.bin` is the read-only original APROM. It is
-  identical to `backup/unit1/aprom.bin` and `backup/unit1-run2/aprom.bin`
-  (SHA-256 `ec222f1e59130c21c51bd56a625bc75bdbea943bd3612693e152cb0465aee466`).
+- `firmware/aprom_original.bin` is the read-only original APROM, read from
+  the fixture itself (two identical dumps; SHA-256
+  `ec222f1e59130c21c51bd56a625bc75bdbea943bd3612693e152cb0465aee466`). It is
+  Ayra's code, so it is not in Git; see the README for how to read it.
 - All patching happens on a copy; the original is never modified.
 - Flashing over SWD (Bus Pirate + OpenOCD) is done last, on one unit only.
 

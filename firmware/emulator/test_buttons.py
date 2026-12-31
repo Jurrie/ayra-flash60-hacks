@@ -3,8 +3,11 @@
 
 Usage: python3 -I test_buttons.py            (from any directory)
 
-The EEPROM is seeded with the image read from unit 1 (stand-alone auto mode,
-d-99, F-50). Each test boots a fresh emulated fixture.
+Needs firmware/aprom_original.bin (your own dump, see the README) and
+firmware/aprom_patched.bin (made by patch/build.py); neither is in Git.
+
+The EEPROM is seeded with the settings read from unit 1 (stand-alone auto
+mode, d-99, F-50). Each test boots a fresh emulated fixture.
 """
 import sys
 import traceback
@@ -14,10 +17,23 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from fixture import Fixture, KEY_MODE, KEY_UP, KEY_DOWN  # noqa: E402
 
-ROOT = HERE.parent.parent
-ORIGINAL = (HERE.parent / "aprom_original.bin").read_bytes()
-PATCHED = (HERE.parent / "aprom_patched.bin").read_bytes()
-EEPROM = (ROOT / "backup/unit1/sram_running.bin").read_bytes()[0xD4:0xD4 + 0x42]
+FW = HERE.parent
+for _name, _hint in (("aprom_original.bin", "dump your unit's APROM, see the README"),
+                     ("aprom_patched.bin", "run: python3 firmware/patch/build.py")):
+    if not (FW / _name).exists():
+        sys.exit(f"SKIPPED: firmware/{_name} not found ({_hint})")
+ORIGINAL = (FW / "aprom_original.bin").read_bytes()
+PATCHED = (FW / "aprom_patched.bin").read_bytes()
+
+# AT24C02 settings 0x00-0x41 as read from unit 1 (the firmware keeps a copy in
+# SRAM at 0x200000D4): stand-alone auto mode, d-99, F-50, DMX address 141.
+EEPROM = bytes.fromhex(
+    "00 00 00 00 00 00 42 40 40 40 40 40 40 40 40 40"
+    "65 65 70 20 76 31 2e 30 31 40 40 40 40 40 40 40"
+    "0f b1 07 3a 02 07 00 4e 00 00 00 00 00 00 01 00"
+    "3c 3c ff ff ff 63 63 63 63 32 00 00 00 ff 02 ff"
+    "8c 00")
+assert len(EEPROM) == 0x42
 
 EE_FLIP, EE_AUTO_MODE, EE_DIMMER, EE_SPEED, EE_RX_MODE = 0x2A, 0x2E, 0x35, 0x39, 0x3E
 FULL = 5982            # brightness at d-99 (top of the stock PWM curve)

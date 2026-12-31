@@ -17,6 +17,8 @@ ORIGINAL_SHA256 = "ec222f1e59130c21c51bd56a625bc75bdbea943bd3612693e152cb0465aee
 
 PATCH_BASE = 0x4600
 LDROM_INFO = 0xFFF8  # must stay 0xFF (LDROM length/CRC slot)
+FLASH_DIR = FW / "flash"
+PAGE = 512
 
 
 def run(*cmd):
@@ -45,9 +47,12 @@ def symbols(elf):
 
 
 def main():
+    if not ORIGINAL.exists():
+        sys.exit(f"{ORIGINAL} not found: dump your unit's APROM first; see the README")
     orig = ORIGINAL.read_bytes()
     if hashlib.sha256(orig).hexdigest() != ORIGINAL_SHA256:
-        sys.exit("aprom_original.bin does not match the known original")
+        sys.exit("aprom_original.bin does not match the known original "
+                 f"(sha256 {ORIGINAL_SHA256}); see the README")
 
     BUILD.mkdir(exist_ok=True)
     elf = BUILD / "buttons.elf"
@@ -92,10 +97,18 @@ def main():
 
     assert all(b == 0xFF for b in img[LDROM_INFO:]), "LDROM info slot touched"
     PATCHED.write_bytes(img)
+
+    # 3. the 512-byte pages that differ from the original, for flash/flash.sh
+    for old in FLASH_DIR.glob("page_*.bin"):
+        old.unlink()
+    pages = sorted({a // PAGE * PAGE for a in range(len(img)) if img[a] != orig[a]})
+    for a in pages:
+        (FLASH_DIR / f"page_{a:05x}.bin").write_bytes(img[a:a + PAGE])
     print(f"\npatch code 0x{PATCH_BASE:04X}-0x{end - 1:04X} ({len(code)} bytes)")
     for name in ("bp_init", "bp_copy_outputs", "bp_tick_5ms", "bp_display_segment"):
         print(f"  {name:20s} 0x{syms[name]:04X}")
     print(f"{PATCHED.name}: sha256 {hashlib.sha256(img).hexdigest()}")
+    print("flash pages: " + ", ".join(f"0x{a:04X}" for a in pages))
 
 
 if __name__ == "__main__":

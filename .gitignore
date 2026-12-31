@@ -1,3 +1,10 @@
+# Ayra's firmware: not ours to distribute (see README, "Licence").
+# Read your own unit's firmware; build.py makes the rest locally.
+backup/
+firmware/aprom_original.bin
+firmware/aprom_patched.bin
+firmware/flash/page_*.bin
+
 # Build output and caches
 firmware/patch/build/
 __pycache__/
